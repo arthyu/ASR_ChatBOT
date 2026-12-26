@@ -68,8 +68,8 @@ async def remember(user_id: int, text: str, model: str = "") -> None:
         prompt = (
             "Extract lasting personal facts the user states about themselves (job, location, "
             "goals, preferences, relationships). Ignore questions, requests and temporary "
-            "details. Never include passwords, financial or health information. Write each fact "
-            'as a short third-person sentence. Return {"facts": []} if there are none.\n'
+            "details. Never include passwords, financial or health information. Start each fact "
+            'with "The user", and never guess gender: do not write he or she. Return {"facts": []} if there are none.\n'
             "Already known:\n" + ("\n".join(f"- {k}" for k in known) or "(nothing)")
         )
         result = await llm.complete_json(

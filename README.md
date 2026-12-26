@@ -16,7 +16,17 @@ You need Python 3.11+, Node 20.19+, MySQL 8 and [Ollama](https://ollama.com/down
 ollama pull llama3.2:3b
 ```
 
-**2. Database.** Run in MySQL as root, with your own password:
+**2. Database.** Choose one:
+
+*The project's own database (simplest).* Needs MySQL Server 8.4 installed. In step 3, use the
+`DATABASE_URL` below; `start.ps1` then creates and runs the database in `mysql-data`. It has no
+password and accepts connections only from this computer, so use it for development only.
+
+```
+DATABASE_URL=mysql+pymysql://root@127.0.0.1:3307/voiceflow?charset=utf8mb4
+```
+
+*Your existing MySQL server.* Run this as root, with your own password:
 
 ```sql
 CREATE DATABASE voiceflow CHARACTER SET utf8mb4;
@@ -47,6 +57,9 @@ npm install
 ```powershell
 powershell -ExecutionPolicy Bypass -File start.ps1
 ```
+
+This starts the database (if it is the project's own), Ollama, the API and the web app, and skips
+anything already running. To stop, close the API, web and MySQL windows.
 
 Open http://localhost:5173. Tables and the four default assistants are created on first start.
 API docs are at http://127.0.0.1:8000/docs.
