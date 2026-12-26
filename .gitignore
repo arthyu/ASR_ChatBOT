@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+voices/
+node_modules/
+dist/
+mysql-data/
